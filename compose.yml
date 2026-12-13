@@ -6,7 +6,7 @@ services:
    ports:
      - "3306:3306"
    networks:
-      -mynetwork
+      - mynetwork
 
  application:
    image: saiprakash01/java:app
@@ -14,10 +14,10 @@ services:
      - "1111:8080"
    depends_on:
      - "devopsdb"
-     deploy:
-       replicas: 3
+   deploy:
+      replicas: 3
    networks:
-      -mynetwork
+      - mynetwork
 
    networks:
      mynetwork:
