@@ -1,24 +1,27 @@
 ---
+
 version: "3.9"
+
 services:
- devopsdb:
-   image: saiprakash01/java:db
-   ports:
-     - "3306:3306"
-   networks:
+  devopsdb:
+    image: saiprakash01/java:db
+    ports:
+      - "3306:3306"
+    networks:
       - mynetwork
 
- application:
-   image: saiprakash01/java:app
-   ports:
-     - "1111:8080"
-   depends_on:
-     - "devopsdb"
-   deploy:
+  application:
+    image: saiprakash01/java:app
+    ports:
+      - "1111:8080"
+    depends_on:
+      - devopsdb
+    deploy:
       replicas: 3
-   networks:
+    networks:
       - mynetwork
 
-   networks:
-     mynetwork:
-         driver: overlay
+networks:
+  mynetwork:
+    driver: overlay
+
